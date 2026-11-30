@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS tb_pratos (
     nome_prato VARCHAR(60) NOT NULL,
     descricao VARCHAR(300),
     preco DECIMAL(7, 2) NOT NULL,
-    categoria VARCHAR(60) NOT NULL
+    categoria VARCHAR(60) NOT NULL,
     id_restaurante INT NOT NULL,
     CONSTRAINT PK_tb_pratos PRIMARY KEY (id_prato),
     CONSTRAINT FK_tb_pratos_usuarios FOREIGN KEY (id_restaurante) 
