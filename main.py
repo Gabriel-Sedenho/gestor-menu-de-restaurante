@@ -1,6 +1,8 @@
 import flet as ft
 from src.view.view_cadastro import CadastroUsuarioView
 from src.view.view_login import LoginUsuarioView
+from src.view.tela_inicial import InicioView
+
 
 def main(pagina:ft.Page):
     def roteamento(e=None):
@@ -11,6 +13,9 @@ def main(pagina:ft.Page):
             tela_login_usuario = LoginUsuarioView(pagina)
             pagina.views.append(tela_login_usuario)
 
+        elif pagina.route == "/inicio":
+            tela_inicio = InicioView(pagina)
+            pagina.views.append(tela_inicio)
         
         pagina.update
 
