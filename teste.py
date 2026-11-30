@@ -1,4 +1,4 @@
-from src.model.model_usuario import Usuario
+from src.model.model_pratos import Prato
 
-res = Usuario.verificar("Teste", "1234")
+res = Prato.excluir("prato feito")
 print(res)
