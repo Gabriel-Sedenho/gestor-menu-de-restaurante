@@ -1,4 +1,4 @@
-from src.model.model_usuario import Usuario
+from src.model.model_pratos import Prato
 
-res = Usuario.verificar("Teste", "1234")
+res = Prato.inserir("prato feito", "arroz, feijao, carne, salada", 20, "principal")
 print(res)
