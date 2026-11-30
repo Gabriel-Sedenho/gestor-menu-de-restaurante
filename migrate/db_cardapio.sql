@@ -4,8 +4,9 @@ USE db_menu;
 
 CREATE TABLE tb_pratos (
     nome_prato VARCHAR(60) NOT NULL,
-    descricao VARCHAR(300),
-    preco DECIMAL(7)
+    descricao VARCHAR(300) NOT NULL,
+    preco DECIMAL(7) NOT NULL,
+    categoria VARCHAR(60) NOT NULL
 );
 
 CREATE TABLE tb_usuarios (
