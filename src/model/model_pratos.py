@@ -67,31 +67,3 @@ class Prato:
         except Exception as e:
             print(f"deu erro aqui: {e}")
             return False
-        
-    @staticmethod
-    def alterar(id_categoria:int, descricao:str, valor:int, data:str, id_despesa:int, login:str) -> bool:
-        conexao, cursor = Conexao().conectar()
-        if not conexao:
-            print("erro ao tentar conectar")
-            return None
-
-        try:
-            cursor.execute("""
-                            UPDATE tb_despesas SET
-                                id_categoria = %s,
-                                descricao_despesa = %s,
-                                valor = %s,
-                                dt_cadastro = %s
-                            WHERE
-                                id_despesa = %s
-                                AND login = %s;
-                            """,
-                            [id_categoria, descricao, valor, data, id_despesa, login])
-            
-            conexao.commit()
-            conexao.close()
-            return True
-    
-        except Exception as e:
-            print(f"deu erro aqui: {e}")
-            return False
