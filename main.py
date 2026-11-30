@@ -9,7 +9,7 @@ def main(pagina:ft.Page):
             pagina.views.append(tela_cadastro_usuario)
         elif pagina.route == "/login":
             tela_login_usuario = LoginUsuarioView(pagina)
-            pagina.views.append(tela_cadastro_usuario)
+            pagina.views.append(tela_login_usuario)
 
         
         pagina.update
