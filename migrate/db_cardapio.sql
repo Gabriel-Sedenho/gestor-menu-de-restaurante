@@ -1,3 +1,7 @@
+CREATE DATABASE db_menu;
+
+USE db_menu;
+
 CREATE TABLE tb_pratos (
     nome_prato VARCHAR(60) NOT NULL,
     descricao VARCHAR(300),
