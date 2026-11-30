@@ -13,8 +13,8 @@ class Usuario:
 
         try:
             cursor.execute("""
-                        INSERT INTO tb_usuarios(nome_usuario, senha, nome_prato_pedido)
-                        VALUES (%s, %s, 'none')
+                        INSERT INTO tb_usuarios(nome_usuario, senha)
+                        VALUES (%s, %s)
                         """,
                         [login, senha])
             conexao.commit()
