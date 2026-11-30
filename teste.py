@@ -1,4 +1,4 @@
 from src.model.model_pratos import Prato
 
-res = Prato.inserir("prato feito", "arroz, feijao, carne, salada", 20, "principal")
+res = Prato.excluir("prato feito")
 print(res)
