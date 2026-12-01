@@ -27,6 +27,8 @@ class InicioView(ft.View):
         botao = ft.Button(content="Visualizar cardápio", bgcolor="#D00000", color="#F3F0E8", on_click=self.mostrar_cardapio)
         botao_add = ft.Button(content="Adicionar novo prato", bgcolor="#D00000", color="#F3F0E8", on_click=self.ir_para_adicionar)
 
+        linha = ft.Row(controls=[botao, botao_add], alignment="center")
+
         tabela_pratos = ft.DataTable(columns=[ft.DataColumn(label="Nome"),
             ft.DataColumn(label="Descrição"),
             ft.DataColumn(label="Valor"),
@@ -34,7 +36,7 @@ class InicioView(ft.View):
             rows=self.lista_pratos, heading_row_color="#FFBA08")
 
 
-        self.controls = [titulo, botao,tabela_pratos, botao_add]
+        self.controls = [titulo, linha, tabela_pratos]
     
     def mostrar_cardapio(self):
         self.lista_pratos.clear()
