@@ -35,7 +35,7 @@ class Usuario:
 
         try:
             cursor.execute('''
-                        select nome_usuario, senha from tb_usuarios
+                        select id_usuario, nome_usuario, senha from tb_usuarios
                         where nome_usuario = %s
                         and senha = %s;
                         ''',

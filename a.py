@@ -1,2 +1,3 @@
 from src.model.model_pratos import Prato
-res = Prato.inserir("prato feito", "arroz, feijao, carne, salada", 20, "principal", "1")
+res = Prato.exibir("1")
+print(res)
