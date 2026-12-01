@@ -2,6 +2,7 @@ import flet as ft
 from src.view.view_cadastro import CadastroUsuarioView
 from src.view.view_login import LoginUsuarioView
 from src.view.tela_inicial import InicioView
+from src.view.view_adicionar import AddView
 
 
 def main(pagina:ft.Page):
@@ -16,6 +17,10 @@ def main(pagina:ft.Page):
         elif pagina.route == "/inicio":
             tela_inicio = InicioView(pagina)
             pagina.views.append(tela_inicio)
+
+        elif pagina.route == "/add":
+            tela_add = AddView(pagina)
+            pagina.views.append(tela_add)
         
         pagina.update
 
