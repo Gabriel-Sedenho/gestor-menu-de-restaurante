@@ -5,7 +5,7 @@ class Prato:
         pass
 
     @staticmethod
-    def inserir(nome:str, descricao:str, preco:int, categoria:str, id_usuario) -> bool:
+    def inserir(nome:str, descricao:str, preco:int, categoria:str, id_usuario:int) -> bool:
         conexao, cursor = Conexao().conectar()
         if not conexao:
             print("Erro ao tentar conectar")
@@ -27,7 +27,7 @@ class Prato:
             return False
 
     @staticmethod
-    def exibir(id_usuario) -> list:
+    def exibir(id_usuario:int) -> list:
         conexao, cursor = Conexao().conectar()
         if not conexao:
             print("Erro ao tentar conectar")
@@ -48,7 +48,7 @@ class Prato:
             return None
 
     @staticmethod
-    def excluir(nome:int, id_usuario) -> bool:
+    def excluir(nome:int, id_usuario:int) -> bool:
         conexao, cursor = Conexao().conectar()
         if not conexao:
             print("erro ao tentar conectar")
