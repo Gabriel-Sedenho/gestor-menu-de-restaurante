@@ -35,7 +35,7 @@ class Prato:
 
         try:
             cursor.execute("""
-                    SELECT nome_prato, descricao, preco, categoria FROM tb_pratos WHERE id_usuario = %s;
+                    SELECT * FROM tb_pratos WHERE id_usuario = %s;
                     """, [id_usuario])
             
             resultado = cursor.fetchall()
@@ -48,7 +48,7 @@ class Prato:
             return None
 
     @staticmethod
-    def excluir(nome:int, id_usuario:int) -> bool:
+    def excluir(id_prato) -> bool:
         conexao, cursor = Conexao().conectar()
         if not conexao:
             print("erro ao tentar conectar")
@@ -57,9 +57,9 @@ class Prato:
         try:
             cursor.execute("""
                             DELETE FROM tb_pratos
-                            WHERE nome_prato = %s and id_usuario = %s;
+                            WHERE id_prato = %s;
                             """,
-                            [nome, id_usuario])
+                            [id_prato])
             conexao.commit()
             conexao.close()
             return True

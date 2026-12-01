@@ -26,7 +26,7 @@ class CadastroUsuarioView(ft.View):
 
         botao_cadastro = ft.Button(content="Cadastrar-se", width=250, on_click=self.cadastrar, bgcolor="#FF5400", color="#F3F0E8")
 
-        botao_voltar = ft.TextButton(content="já tem uma conta? Entrar", style=ft.ButtonStyle(color="#F3F0E8"), on_click=self.ir_para_login)
+        botao_voltar = ft.TextButton(content="já tem uma conta? Entrar", style=ft.ButtonStyle(color="#FFBA08"), on_click=self.ir_para_login)
 
         self.controls = [titulo, subtitulo, self.login, self.senha, botao_cadastro, botao_voltar]
     
