@@ -32,7 +32,8 @@ class InicioView(ft.View):
         tabela_pratos = ft.DataTable(columns=[ft.DataColumn(label="Nome"),
             ft.DataColumn(label="Descrição"),
             ft.DataColumn(label="Valor"),
-            ft.DataColumn(label="Categoria")],
+            ft.DataColumn(label="Categoria"),
+            ft.DataColumn(label="Excluir")],
             rows=self.lista_pratos, heading_row_color="#FFBA08")
 
 
@@ -52,7 +53,7 @@ class InicioView(ft.View):
                 ft.DataCell(content=f"{descricao}"),
                 ft.DataCell(content=f"{preco}"),
                 ft.DataCell(content=f"{categoria}"),
-                ft.DataCell(ft.Button(icon=ft.Icons.DELETE, bgcolor="#28C39D", color="#CFEEE6", key=prato.get("id_prato"), on_click=self.excluir))], color="#F3F0E8")
+                ft.DataCell(ft.Button(icon=ft.Icons.DELETE, bgcolor="#D00000", color="#F3F0E8", key=prato.get("id_prato"), on_click=self.excluir))], color="#F3F0E8")
 
             self.lista_pratos.append(dados_prato)
         self.pagina.update()
@@ -60,7 +61,7 @@ class InicioView(ft.View):
     def excluir(self, e):
         id_prato = e.control.key
         Prato.excluir(id_prato)
-        self.ver_despesas()
+        self.mostrar_cardapio()
 
     async def ir_para_adicionar(self):
         self.pagina.navigate("/add")
