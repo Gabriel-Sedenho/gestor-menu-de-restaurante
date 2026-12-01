@@ -51,11 +51,16 @@ class InicioView(ft.View):
             dados_prato = ft.DataRow(cells=[ft.DataCell(content=f"{nome_prato}"),
                 ft.DataCell(content=f"{descricao}"),
                 ft.DataCell(content=f"{preco}"),
-                ft.DataCell(content=f"{categoria}")], color="#F3F0E8")
+                ft.DataCell(content=f"{categoria}"),
+                ft.DataCell(ft.Button(icon=ft.Icons.DELETE, bgcolor="#28C39D", color="#CFEEE6", key=prato.get("id_prato"), on_click=self.excluir))], color="#F3F0E8")
 
             self.lista_pratos.append(dados_prato)
         self.pagina.update()
 
+    def excluir(self, e):
+        id_prato = e.control.key
+        Prato.excluir(id_prato)
+        self.ver_despesas()
 
     async def ir_para_adicionar(self):
         self.pagina.navigate("/add")
