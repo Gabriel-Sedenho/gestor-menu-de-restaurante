@@ -33,8 +33,8 @@ class AddView(ft.View):
         self.controls = [titulo, botao_voltar, self.nome, self.descricao, self.valor, self.categoria, botao_add]
 
     def adicionar(self):
-        Prato.inserir(self.nome.value, self.descricao.value, self.valor.value, self.categoria.value, self.id_usuario)
-        self.pagina.show_dialog(ft.SnackBar(content="Prato Inserido com sucesso!!!"))
+        if Prato.inserir(self.nome.value, self.descricao.value, self.valor.value, self.categoria.value, self.id_usuario):
+            self.pagina.show_dialog(ft.SnackBar(content="Prato Inserido com sucesso!!!"))
 
     async def voltar(self):
         self.pagina.navigate("/inicio")
