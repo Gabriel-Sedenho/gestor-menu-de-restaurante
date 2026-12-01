@@ -25,6 +25,7 @@ class InicioView(ft.View):
         titulo = ft.Text(value=f"Bem vindo {self.username}!!!", color="#FFBA08", size=30, font_family="Cascadia Code")
         
         botao = ft.Button(content="Visualizar cardápio", bgcolor="#D00000", color="#F3F0E8", on_click=self.mostrar_cardapio)
+        botao_add = ft.Button(content="Adicionar novo prato", bgcolor="#D00000", color="#F3F0E8", on_click=self.ir_para_adicionar)
 
         tabela_pratos = ft.DataTable(columns=[ft.DataColumn(label="Nome"),
             ft.DataColumn(label="Descrição"),
@@ -33,7 +34,7 @@ class InicioView(ft.View):
             rows=self.lista_pratos, heading_row_color="#FFBA08")
 
 
-        self.controls = [titulo, botao,tabela_pratos]
+        self.controls = [titulo, botao,tabela_pratos, botao_add]
     
     def mostrar_cardapio(self):
         self.lista_pratos.clear()
@@ -52,3 +53,7 @@ class InicioView(ft.View):
 
             self.lista_pratos.append(dados_prato)
         self.pagina.update()
+
+
+    async def ir_para_adicionar(self):
+        self.pagina.navigate("/add")
