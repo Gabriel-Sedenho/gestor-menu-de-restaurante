@@ -26,8 +26,9 @@ class InicioView(ft.View):
         
         botao = ft.Button(content="Visualizar cardápio", bgcolor="#D00000", color="#F3F0E8", on_click=self.mostrar_cardapio)
         botao_add = ft.Button(content="Adicionar novo prato", bgcolor="#D00000", color="#F3F0E8", on_click=self.ir_para_adicionar)
+        botao_exportar = ft.Button(content="Exportar Menu", icon=ft.Icons.DOWNLOAD, bgcolor="#FFBA08", color="#121212", on_click=self.exportar_menu)
 
-        linha = ft.Row(controls=[botao, botao_add], alignment="center")
+        linha = ft.Row(controls=[botao, botao_add, botao_exportar], alignment="center")
 
         tabela_pratos = ft.DataTable(columns=[ft.DataColumn(label="Nome"),
             ft.DataColumn(label="Descrição"),
@@ -57,11 +58,50 @@ class InicioView(ft.View):
 
             self.lista_pratos.append(dados_prato)
         self.pagina.update()
+        
 
     def excluir(self, e):
         id_prato = e.control.key
         Prato.excluir(id_prato)
         self.mostrar_cardapio()
+
+    def exportar_menu(self, e):
+        cardapio = Prato.exibir(self.id_usuario)
+
+        if not cardapio:
+            self.pagina.show_dialog(ft.SnackBar(content=ft.Text("Nenhum prato cadastrado para exportar!")))
+            return
+
+        # Dicionário comum para agrupar pratos por categoria (sem depender de defaultdict)
+        pratos_categoria = {}
+        for prato in cardapio:
+            categoria = (prato.get("categoria") or "Sem Categoria").strip()
+            pratos_categoria.setdefault(categoria, []).append(prato)
+
+        nome_ficheiro = "menu_exportado.txt"
+
+        try:
+            with open(nome_ficheiro, "w", encoding="utf-8") as ficheiro:
+
+                for categoria, pratos in pratos_categoria.items():
+                    ficheiro.write(f"--- {categoria.upper()} ---\n")
+                    for prato in pratos:
+                        nome = prato.get("nome_prato")
+                        descricao = prato.get("descricao")
+                        preco = prato.get("preco")
+                        ficheiro.write(f"• {nome} - R$ {preco}\n")
+                        if descricao:
+                            ficheiro.write(f"  Descrição: {descricao}\n")
+                    ficheiro.write("\n")
+
+            self.pagina.show_dialog(
+                ft.SnackBar(content=ft.Text(f"Menu exportado com sucesso para '{nome_ficheiro}'!"))
+            )
+        except Exception as erro:
+            self.pagina.show_dialog(
+                ft.SnackBar(content=ft.Text(f"Erro ao exportar menu: {erro}"))
+            )
+
 
     async def ir_para_adicionar(self):
         self.pagina.navigate("/add")
