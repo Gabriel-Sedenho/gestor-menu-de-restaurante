@@ -27,7 +27,7 @@ class Usuario:
             return False
     
     @staticmethod
-    def verificar(id_usuario:int) -> dict:
+    def verificar(login:str, senha:str) -> dict:
         conexao, cursor = Conexao().conectar()
         if not conexao:
             print("erro ao verificar")
@@ -36,9 +36,10 @@ class Usuario:
         try:
             cursor.execute('''
                         select nome_usuario, senha from tb_usuarios
-                        where id_usuario = %s;
+                        where nome_usuario = %s
+                        and senha = %s;
                         ''',
-                        [id_usuario])
+                        [login, senha])
             resultado = cursor.fetchone()
             conexao.close()
 
