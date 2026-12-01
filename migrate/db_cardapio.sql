@@ -8,7 +8,8 @@ CREATE TABLE tb_usuarios (
 );
 
 CREATE TABLE tb_pratos (
-    nome_prato VARCHAR(60) PRIMARY KEY,
+    id_prato SMALLINT AUTO_INCREMENT PRIMARY KEY,
+    nome_prato VARCHAR(60),
     descricao VARCHAR(300) NOT NULL,
     preco DECIMAL(7, 2) NOT NULL,
     categoria VARCHAR(60) NOT NULL,
