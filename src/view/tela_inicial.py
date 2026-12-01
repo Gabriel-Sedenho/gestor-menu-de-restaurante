@@ -10,7 +10,7 @@ class InicioView(ft.View):
 
         self.route = "/inicio"
 
-        self.title = "Controlador Despesas 3000"
+        self.title = "Gestor menu de restaurante"
         self.bgcolor = "#121212"
         self.horizontal_alignment = "center"
         self.width = 800
