@@ -24,14 +24,14 @@ class AddView(ft.View):
 
         titulo = ft.Text(value="Adicionar novo prato", color=cores["titulo"], size=30, font_family="Cascadia Code")
 
-        botao_voltar = ft.Button(icon=ft.Icons.ARROW_BACK, on_click=self.voltar, bgcolor=cores["botao_primario_bg"], color=cores["titulo"])
+        botao_voltar = ft.Button(icon=ft.Icons.ARROW_BACK, on_click=self.voltar, bgcolor=cores["botao_primario_bg"], color=cores["cor_icone"])
 
-        self.nome = ft.TextField(label="Nome do prato", color=cores["botao_primario_fg"])
-        self.descricao = ft.TextField(label="Descricão", color=cores["botao_primario_fg"])
-        self.valor = ft.TextField(label="Valor", color=cores["botao_primario_fg"])
-        self.categoria = ft.TextField(label="Categoria", color=cores["botao_primario_fg"])
+        self.nome = ft.TextField(label="Nome do prato", color=cores["linha_tabela"], label_style=ft.TextStyle(color=cores["cor_letra"]))
+        self.descricao = ft.TextField(label="Descricão", color=cores["linha_tabela"], label_style=ft.TextStyle(color=cores["cor_letra"]))
+        self.valor = ft.TextField(label="Valor", color=cores["linha_tabela"], label_style=ft.TextStyle(color=cores["cor_letra"]))
+        self.categoria = ft.TextField(label="Categoria", color=cores["linha_tabela"], label_style=ft.TextStyle(color=cores["cor_letra"]))
 
-        botao_add = ft.Button(icon=ft.Icons.ADD, on_click=self.adicionar, bgcolor=cores["botao_primario_bg"], color=cores["titulo"])
+        botao_add = ft.Button(icon=ft.Icons.ADD, on_click=self.adicionar, bgcolor=cores["botao_primario_bg"], color=cores["cor_icone"])
 
         self.controls = [titulo, botao_voltar, self.nome, self.descricao, self.valor, self.categoria, botao_add]
 
