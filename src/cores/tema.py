@@ -35,7 +35,7 @@ PALETAS = {
         "botao_cor_icone": ft.Icons.DARK_MODE,
         "cor_icone": "#FFBA08",
         "tabela_header": "#FF5400",
-        "linha_tabela": "#121212",
+        "linha_tabela": "#F3F0E8",
     },
 }
 
