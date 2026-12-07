@@ -23,10 +23,14 @@ class InicioView(ft.View):
         self.lista_pratos = []
 
         titulo = ft.Text(value=f"Bem vindo {self.username}!!!", color="#FFBA08", size=30, font_family="Cascadia Code")
+
         
-        botao = ft.Button(content="Visualizar cardápio", bgcolor="#D00000", color="#F3F0E8", on_click=self.mostrar_cardapio)
-        botao_add = ft.Button(content="Adicionar novo prato", bgcolor="#D00000", color="#F3F0E8", on_click=self.ir_para_adicionar)
+        botao = ft.Button(content="Visualizar cardápio", icon=ft.Icons.REMOVE_RED_EYE_ROUNDED,bgcolor="#D00000", color="#F3F0E8", on_click=self.mostrar_cardapio)
+        botao_add = ft.Button(content="Adicionar novo prato", icon=ft.Icons.ADD, bgcolor="#D00000", color="#F3F0E8", on_click=self.ir_para_adicionar)
         botao_exportar = ft.Button(content="Exportar Menu", icon=ft.Icons.DOWNLOAD, bgcolor="#FFBA08", color="#121212", on_click=self.exportar_menu)
+        botao_sair = ft.Button(content="Sair", icon=ft.Icons.EXIT_TO_APP, bgcolor="#F3F0E8", color="#D00000", on_click=self.sair)
+
+        linha_cima = ft.Row(controls=[titulo, botao_sair], alignment=ft.MainAxisAlignment.SPACE_BETWEEN)
 
         linha = ft.Row(controls=[botao, botao_add, botao_exportar], alignment="center")
 
@@ -38,7 +42,7 @@ class InicioView(ft.View):
             rows=self.lista_pratos, heading_row_color="#FFBA08")
 
 
-        self.controls = [titulo, linha, tabela_pratos]
+        self.controls = [linha_cima, linha, tabela_pratos]
     
     def mostrar_cardapio(self):
         self.lista_pratos.clear()
@@ -72,7 +76,6 @@ class InicioView(ft.View):
             self.pagina.show_dialog(ft.SnackBar(content=ft.Text("Nenhum prato cadastrado para exportar!")))
             return
 
-        # Dicionário comum para agrupar pratos por categoria (sem depender de defaultdict)
         pratos_categoria = {}
         for prato in cardapio:
             categoria = (prato.get("categoria") or "Sem Categoria").strip()
@@ -84,14 +87,15 @@ class InicioView(ft.View):
             with open(nome_ficheiro, "w", encoding="utf-8") as ficheiro:
 
                 for categoria, pratos in pratos_categoria.items():
-                    ficheiro.write(f"--- {categoria.upper()} ---\n")
+                    # /n pula a linha
+                    ficheiro.write(f"--- {categoria.upper()} ---\n") # escreve no arquivo
                     for prato in pratos:
                         nome = prato.get("nome_prato")
                         descricao = prato.get("descricao")
                         preco = prato.get("preco")
-                        ficheiro.write(f"• {nome} - R$ {preco}\n")
+                        ficheiro.write(f"{nome} - R$ {preco}\n")
                         if descricao:
-                            ficheiro.write(f"  Descrição: {descricao}\n")
+                            ficheiro.write(f"Descrição: {descricao}\n")
                     ficheiro.write("\n")
 
             self.pagina.show_dialog(
@@ -105,3 +109,6 @@ class InicioView(ft.View):
 
     async def ir_para_adicionar(self):
         self.pagina.navigate("/add")
+
+    async def sair(self):
+        self.pagina.navigate("/login")

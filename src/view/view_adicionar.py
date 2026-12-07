@@ -24,9 +24,9 @@ class AddView(ft.View):
         botao_voltar = ft.Button(icon=ft.Icons.ARROW_BACK, on_click=self.voltar, bgcolor="#D00000", color="#FFBA08")
 
         self.nome = ft.TextField(label="Nome do prato", color="#F3F0E8")
-        self.descricao = ft.TextField(label="Descricao", color="#F3F0E8")
+        self.descricao = ft.TextField(label="Descricão", color="#F3F0E8")
         self.valor = ft.TextField(label="Valor", color="#F3F0E8")
-        self.categoria = ft.TextField(label="Categotia", color="#F3F0E8")
+        self.categoria = ft.TextField(label="Categoria", color="#F3F0E8")
 
         botao_add = ft.Button(icon=ft.Icons.ADD, on_click=self.adicionar, bgcolor="#D00000", color="#FFBA08")
 
