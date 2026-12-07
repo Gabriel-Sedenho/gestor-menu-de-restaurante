@@ -26,10 +26,20 @@ class AddView(ft.View):
 
         botao_voltar = ft.Button(icon=ft.Icons.ARROW_BACK, on_click=self.voltar, bgcolor=cores["botao_primario_bg"], color=cores["cor_icone"])
 
-        self.nome = ft.TextField(label="Nome do prato", color=cores["linha_tabela"], label_style=ft.TextStyle(color=cores["cor_letra"]))
-        self.descricao = ft.TextField(label="Descricão", color=cores["linha_tabela"], label_style=ft.TextStyle(color=cores["cor_letra"]))
-        self.valor = ft.TextField(label="Valor", color=cores["linha_tabela"], label_style=ft.TextStyle(color=cores["cor_letra"]))
-        self.categoria = ft.TextField(label="Categoria", color=cores["linha_tabela"], label_style=ft.TextStyle(color=cores["cor_letra"]))
+        self.nome = ft.TextField(
+            label="Nome do prato", color=cores["cor_letra"], border_color=cores["cor_letra"], focused_border_color=cores["titulo"], label_style=ft.TextStyle(color=cores["cor_letra"]),
+        )
+        self.descricao = ft.TextField(
+            label="Descricão", color=cores["cor_letra"], border_color=cores["cor_letra"], focused_border_color=cores["titulo"], label_style=ft.TextStyle(color=cores["cor_letra"]),
+        )
+        self.valor = ft.TextField(
+            label="Valor", color=cores["cor_letra"], border_color=cores["cor_letra"], focused_border_color=cores["titulo"], label_style=ft.TextStyle(color=cores["cor_letra"]),
+
+        )
+        self.categoria = ft.TextField(
+            label="Categoria", color=cores["cor_letra"], border_color=cores["cor_letra"], focused_border_color=cores["titulo"], label_style=ft.TextStyle(color=cores["cor_letra"]),
+
+        )
 
         botao_add = ft.Button(icon=ft.Icons.ADD, on_click=self.adicionar, bgcolor=cores["botao_primario_bg"], color=cores["cor_icone"])
 
