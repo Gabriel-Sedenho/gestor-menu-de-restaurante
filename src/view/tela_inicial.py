@@ -34,7 +34,7 @@ class InicioView(ft.View):
         self.botao_sair = ft.Button(content="Sair", icon=ft.Icons.EXIT_TO_APP, bgcolor=cores["botao_sair_bg"], color=cores["botao_sair_fg"], on_click=self.sair)
         self.botao_cor = ft.Button(icon=cores["botao_cor_icone"], bgcolor=cores["botao_cor_bg"], color=cores["botao_cor_fg"], on_click=self.mudar_cores)
 
-        linha_cima = ft.Row(controls=[self.titulo, self.botao_cor, self.botao_sair], alignment=ft.MainAxisAlignment.SPACE_BETWEEN)
+        linha_cima = ft.Row(controls=[self.botao_cor, self.botao_sair], alignment=ft.MainAxisAlignment.END)
 
         linha = ft.Row(controls=[botao, botao_add, botao_exportar], alignment="center")
 
@@ -46,7 +46,7 @@ class InicioView(ft.View):
             rows=self.lista_pratos, heading_row_color=cores["tabela_header"])
 
 
-        self.controls = [linha_cima, linha, self.tabela_pratos]
+        self.controls = [linha_cima, self.titulo, linha, self.tabela_pratos]
     
     def mostrar_cardapio(self):
         self.lista_pratos.clear()
