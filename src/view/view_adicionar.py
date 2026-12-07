@@ -1,6 +1,7 @@
 import flet as ft
 from src.model.model_usuario import Usuario
 from src.model.model_pratos import Prato
+from src.cores.tema import obter_cores, alternar_tema
 
 class AddView(ft.View):
     def __init__(self, pagina:ft.Page):
@@ -10,8 +11,10 @@ class AddView(ft.View):
 
         self.route = "/add"
 
+        cores = obter_cores()
+
         self.title = "Gestor menu de restaurante"
-        self.bgcolor = "#121212"
+        self.bgcolor = cores["bgcolor"]
         self.horizontal_alignment = "center"
         self.width = 800
         self.height = 800
@@ -19,16 +22,16 @@ class AddView(ft.View):
         self.dados_usuario = pagina.session.store.get("usuario_logado")
         self.id_usuario = self.dados_usuario.get("id_usuario")
 
-        titulo = ft.Text(value="Adicionar novo prato", color="#FFBA08", size=30, font_family="Cascadia Code")
+        titulo = ft.Text(value="Adicionar novo prato", color=cores["titulo"], size=30, font_family="Cascadia Code")
 
-        botao_voltar = ft.Button(icon=ft.Icons.ARROW_BACK, on_click=self.voltar, bgcolor="#D00000", color="#FFBA08")
+        botao_voltar = ft.Button(icon=ft.Icons.ARROW_BACK, on_click=self.voltar, bgcolor=cores["botao_primario_bg"], color=cores["titulo"])
 
-        self.nome = ft.TextField(label="Nome do prato", color="#F3F0E8")
-        self.descricao = ft.TextField(label="Descricão", color="#F3F0E8")
-        self.valor = ft.TextField(label="Valor", color="#F3F0E8")
-        self.categoria = ft.TextField(label="Categoria", color="#F3F0E8")
+        self.nome = ft.TextField(label="Nome do prato", color=cores["botao_primario_fg"])
+        self.descricao = ft.TextField(label="Descricão", color=cores["botao_primario_fg"])
+        self.valor = ft.TextField(label="Valor", color=cores["botao_primario_fg"])
+        self.categoria = ft.TextField(label="Categoria", color=cores["botao_primario_fg"])
 
-        botao_add = ft.Button(icon=ft.Icons.ADD, on_click=self.adicionar, bgcolor="#D00000", color="#FFBA08")
+        botao_add = ft.Button(icon=ft.Icons.ADD, on_click=self.adicionar, bgcolor=cores["botao_primario_bg"], color=cores["titulo"])
 
         self.controls = [titulo, botao_voltar, self.nome, self.descricao, self.valor, self.categoria, botao_add]
 

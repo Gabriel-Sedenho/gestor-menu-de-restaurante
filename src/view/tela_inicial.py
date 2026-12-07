@@ -63,7 +63,7 @@ class InicioView(ft.View):
                 ft.DataCell(content=f"{descricao}"),
                 ft.DataCell(content=f"{preco}"),
                 ft.DataCell(content=f"{categoria}"),
-                ft.DataCell(ft.Button(icon=ft.Icons.DELETE, bgcolor=cores["botao_primario_bg"], color=cores["botao_primario_fg"], key=prato.get("id_prato"), on_click=self.excluir))], color=cores["linha_tabela"])
+                ft.DataCell(ft.Button(icon=ft.Icons.DELETE, bgcolor=cores["botao_primario_bg"], color=cores["botao_primario_fg"], key=prato.get("id_prato"), on_click=self.excluir))]
 
             self.lista_pratos.append(dados_prato)
         self.pagina.update()
